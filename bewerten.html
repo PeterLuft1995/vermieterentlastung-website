@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewertung abgeben – Vermieterentlastung</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#10192B;background:#F1F5FA;line-height:1.6}
+a{color:#C2410C}
+header{background:#fff;border-bottom:1px solid #DCE3EC}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.logo{display:inline-block;padding:18px 0;font-weight:700;font-size:20px;color:#10192B;text-decoration:none}
+.logo span{color:#C2410C}
+main{padding:48px 0 80px}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.15;margin:0 0 12px}
+.lead{font-size:18px;color:#4B5563}
+.item{background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:18px 22px;margin:12px 0;display:flex;gap:14px;align-items:flex-start}
+.item input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:#C2410C}
+.item label{cursor:pointer}
+.item b{display:block}
+.item span{color:#4B5563}
+.opt{font-size:13px;font-weight:600;background:#E8EEF6;border-radius:10px;padding:2px 8px;margin-left:6px;color:#4B5563}
+.btn{display:inline-block;background:#C2410C;color:#fff!important;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:600}
+.box{background:#EAF1FB;border-radius:14px;padding:22px;margin-top:28px}
+@media print{header,.btn{display:none}body{background:#fff}.item{break-inside:avoid}}
+</style>
+<style>
+/* ===== Geldhirn-Look (Blau + dunkles Orange) ===== */
+:root{--blue:#0A4DB0;--blue-dark:#062F73;--blue-light:#2E7AE0;--orange:#C2410C;--orange-dark:#9A3412;--orange-light:#FDBA74}
+h1,h2,h3{color:var(--blue)}
+header{background:var(--blue)!important;border-bottom:0!important;box-shadow:0 4px 18px rgba(6,47,115,.18)}
+header .logo,header .logo:hover{color:#fff!important}
+header .logo span{color:var(--orange-light)!important}
+header .logo svg{stroke:#fff}
+header nav a{color:#E3ECFA!important}header nav a:hover{color:#fff!important}
+@media (max-width:760px){header nav{border-top-color:rgba(255,255,255,.18)!important}}
+main>section:first-child{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,var(--blue-light) 120%)!important;color:#fff}
+main>section:first-child h1{color:#fff}
+main>section:first-child .lead,main>section:first-child .check span{color:#E3ECFA}
+main>section:first-child .eyebrow{color:var(--orange-light)}
+main>section:first-child .check svg{stroke:var(--orange-light)}
+main>section:first-child .btn-ghost{background:rgba(255,255,255,.12);color:#fff!important;border:1px solid rgba(255,255,255,.35)}
+main>section:first-child .btn-ghost:hover{background:rgba(255,255,255,.22)}
+main>section:first-child .fbox{color:var(--ink)}main>section:first-child .fbox h3{color:var(--blue)}
+.fbox{border-color:var(--orange)!important;box-shadow:0 18px 46px rgba(6,47,115,.25)!important}
+.btn{box-shadow:0 4px 14px rgba(194,65,12,.25)}
+.card,.price,.extras,.calc,.rcard{box-shadow:0 2px 6px rgba(10,77,176,.07)}
+.num{background:var(--orange)!important}
+.trust{background:#EAF1FB!important}
+.eyebrow,.tag{color:var(--orange)}
+footer{background:var(--blue-dark)!important}
+.gn-story-img{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%)!important}
+.gn-kicker{color:var(--orange)!important}
+</style>
+<style>
+.card2{background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:24px;margin:20px 0;box-shadow:0 2px 6px rgba(10,77,176,.07)}
+.card2 label.f{display:block;font-weight:600;margin:16px 0 6px}
+.card2 input[type=text],.card2 textarea{width:100%;box-sizing:border-box;border:1px solid #C9D3E0;border-radius:8px;padding:12px;font:inherit}
+.card2 textarea{min-height:120px}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{display:none}
+.stars label{font-size:40px;line-height:1;color:#C9D3E0;cursor:pointer}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#F59E0B}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:#C2410C;flex:none}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer;margin-top:20px}
+.badge{display:inline-block;background:#FFF1E6;color:#9A3412;border-radius:10px;padding:6px 12px;font-weight:600}
+.small{font-size:14px;color:#4B5563}
+#ok{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">vermieterentlastung<span>.de</span></a></div></header>
+<main class="wrap">
+<h1>Wie zufrieden waren Sie?</h1>
+<p class="lead">Ihre Meinung hilft anderen Vermietern – und mir, noch besser zu werden. Das dauert nur eine Minute.</p>
+<p><span class="badge">Als Dank: 10 % Rabatt auf Ihre nächste Abrechnung</span></p>
+
+<form id="bf" class="card2" novalidate>
+<label class="f" for="code">Ihr Kunden-Code</label>
+<input type="text" id="code" name="code" placeholder="z. B. VE-A7K2" required autocomplete="off">
+<p class="small">Den Code finden Sie in der E-Mail zu Ihrer Abrechnung. So können nur echte Kunden bewerten.</p>
+
+<label class="f">Ihre Bewertung</label>
+<div class="stars">
+<input type="radio" id="s5" name="sterne" value="5"><label for="s5" title="5 Sterne">★</label>
+<input type="radio" id="s4" name="sterne" value="4"><label for="s4" title="4 Sterne">★</label>
+<input type="radio" id="s3" name="sterne" value="3"><label for="s3" title="3 Sterne">★</label>
+<input type="radio" id="s2" name="sterne" value="2"><label for="s2" title="2 Sterne">★</label>
+<input type="radio" id="s1" name="sterne" value="1"><label for="s1" title="1 Stern">★</label>
+</div>
+
+<label class="f" for="text">Was möchten Sie anderen Vermietern sagen?</label>
+<textarea id="text" name="text" placeholder="z. B. wie unkompliziert es war, was gut lief, was besser sein könnte"></textarea>
+
+<label class="f" for="name">Name für die Veröffentlichung</label>
+<input type="text" id="name" name="name" placeholder="z. B. Thomas M. aus Senden">
+
+<div class="chk"><input type="checkbox" id="pub" name="pub"><label for="pub">Ich bin einverstanden, dass meine Bewertung mit dem angegebenen Namen auf vermieterentlastung.de veröffentlicht wird.</label></div>
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+<button class="btn" type="submit">Bewertung absenden</button>
+<p id="err" class="small" style="color:#B91C1C"></p>
+</form>
+
+<div id="ok" class="card2">
+<h2 style="margin-top:0">Vielen Dank!</h2>
+<p>Ihre Bewertung ist angekommen. Ihre <b>10 % Rabatt</b> gelten für Ihre nächste Abrechnung – Ihr Kunden-Code ist dafür vorgemerkt, Sie müssen nichts weiter tun.</p>
+<p><a class="btn" href="index.html">Zur Startseite</a></p>
+</div>
+
+<div class="box">
+<b>So prüfen wir Bewertungen</b><br>
+Bewerten können nur Kunden, die eine Abrechnung bei uns erhalten haben: Jede Bewertung braucht einen persönlichen Kunden-Code, den wir mit unseren Aufträgen abgleichen. Den Rabatt von 10 % gibt es für jede Bewertung – egal wie viele Sterne. Veröffentlichte Bewertungen sind entsprechend gekennzeichnet. Wir veröffentlichen positive wie kritische Bewertungen und löschen nur Beiträge mit beleidigenden oder rechtswidrigen Inhalten.
+</div>
+<p class="small" style="margin-top:20px">Die Angaben werden über Web3Forms an uns übermittelt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</main>
+<script>
+document.getElementById('bf').addEventListener('submit',function(e){
+e.preventDefault();var f=e.target,err=document.getElementById('err');err.textContent='';
+var code=f.code.value.trim().toUpperCase(),s=(f.querySelector('input[name=sterne]:checked')||{}).value;
+if(!code){err.textContent='Bitte geben Sie Ihren Kunden-Code ein.';return}
+if(!s){err.textContent='Bitte wählen Sie 1 bis 5 Sterne.';return}
+if(f.botcheck.checked)return;
+var data={access_key:'55834195-33ab-45ee-b3c2-9dd89fb589b5',subject:'Bewertung – '+code+' – '+s+' Sterne',from_name:'Vermieterentlastung Bewertung',
+'Kunden-Code':code,'Sterne':s,'Text':f.text.value,'Name':f.name.value,'Veröffentlichung erlaubt':f.pub.checked?'ja':'nein',botcheck:''};
+f.querySelector('button').disabled=true;
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+.then(function(x){return x.json()}).then(function(j){if(j.success){f.style.display='none';document.getElementById('ok').style.display='block';window.scrollTo(0,0)}else{throw 0}})
+.catch(function(){f.querySelector('button').disabled=false;err.textContent='Das hat leider nicht geklappt. Bitte schreiben Sie uns an info@vermieterentlastung.de.'});
+});
+(function(){var c=new URLSearchParams(location.search).get('code');if(c)document.getElementById('code').value=c.toUpperCase()})();
+</script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://geldhirn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
