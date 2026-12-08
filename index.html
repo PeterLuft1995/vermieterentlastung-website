@@ -230,6 +230,7 @@ footer{background:var(--blue-dark)!important}
 <a href="#ablauf">Ablauf</a>
 <a href="#preise">Preise</a>
 <a href="#expose">Exposé</a>
+<a href="#empfehlen">Empfehlen</a>
 <a href="#fragen">Fragen</a>
 <a href="/ratgeber/">Ratgeber</a>
 <a href="https://geldhirn.de">Rechner</a>
@@ -254,7 +255,7 @@ footer{background:var(--blue-dark)!important}
 <div class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Prüfung, welche Kosten umlagefähig sind</span></div>
 <div class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Erinnerung an die 12-Monats-Frist</span></div></div>
 </div>
-<div class="fbox" id="anfrage"><h3>Kostenloses Angebot</h3><p class="sub">Schieberegler auf Ihre Wohnungszahl – Festpreis sofort sehen, Anfrage mit einem Klick.</p><form class="vf" id="vf-hero" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Bitte frei lassen"><div class="rng"><div class="top"><label for="vf-hero-we" style="font-size:14px;font-weight:600">Anzahl Wohneinheiten</label><span class="val"><span data-wev>3</span> WE</span></div><input id="vf-hero-we" name="we" type="range" min="1" max="100" step="1" value="3" aria-label="Anzahl Wohneinheiten"><div class="scale"><span>1</span><span>25</span><span>50</span><span>75</span><span>100+</span></div></div><div class="price-live"><span>Ihr Festpreis<small data-det>3 × 69 €</small></span><b data-sum>207 €</b></div><label>Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="mail" type="email" required autocomplete="email"></label><label class="full">Abrechnungsjahr<select name="jahr"><option>2025</option><option>2024</option><option>2026 (laufendes Jahr)</option><option>mehrere Jahre</option></select></label><button class="btn" type="submit">Angebot jetzt anfordern</button><p class="hint">Kostenlos und unverbindlich. Ihre Angaben verwenden wir nur für Ihr Angebot – mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><p class="ok" role="status"></p></form></div>
+<div class="fbox" id="anfrage"><h3>Kostenloses Angebot</h3><p class="sub">Schieberegler auf Ihre Wohnungszahl – Festpreis sofort sehen, Anfrage mit einem Klick.</p><form class="vf" id="vf-hero" novalidate><input type="hidden" name="empf"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Bitte frei lassen"><div class="rng"><div class="top"><label for="vf-hero-we" style="font-size:14px;font-weight:600">Anzahl Wohneinheiten</label><span class="val"><span data-wev>3</span> WE</span></div><input id="vf-hero-we" name="we" type="range" min="1" max="100" step="1" value="3" aria-label="Anzahl Wohneinheiten"><div class="scale"><span>1</span><span>25</span><span>50</span><span>75</span><span>100+</span></div></div><div class="price-live"><span>Ihr Festpreis<small data-det>3 × 69 €</small></span><b data-sum>207 €</b></div><label>Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="mail" type="email" required autocomplete="email"></label><label class="full">Abrechnungsjahr<select name="jahr"><option>2025</option><option>2024</option><option>2026 (laufendes Jahr)</option><option>mehrere Jahre</option></select></label><button class="btn" type="submit">Angebot jetzt anfordern</button><p class="hint">Kostenlos und unverbindlich. Ihre Angaben verwenden wir nur für Ihr Angebot – mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><p class="ok" role="status"></p></form></div>
 </div>
 </section>
 
@@ -349,6 +350,19 @@ footer{background:var(--blue-dark)!important}
 </div>
 </section>
 
+<section id="empfehlen">
+<div class="wrap">
+<p class="eyebrow">Empfehlungsprogramm</p>
+<h2>Empfehlen lohnt sich: 20 € für Sie</h2>
+<p class="lead">Sie kennen einen Vermieter, der sich mit der Nebenkostenabrechnung herumärgert? Empfehlen Sie Vermieterentlastung weiter – für jeden neuen Kunden, der auf Ihre Empfehlung kommt, erhalten Sie einen <b>20-€-Wunschgutschein</b>.</p>
+<div class="extras">
+<div><b>So funktioniert es</b><br>1. Erzählen Sie von uns oder teilen Sie den Link. · 2. Der neue Kunde nennt bei der Anfrage Ihren Namen (Feld „Empfohlen von“ im Formular, per E-Mail oder am Telefon). · 3. Sobald seine erste Rechnung bezahlt ist, schicken wir Ihnen den Gutschein per E-Mail.</div>
+<div><b>Bedingungen</b><br>Gilt für Neukunden (Abrechnung oder Wohnungsanzeige/Exposé), die noch keine Kunden waren. Keine Begrenzung der Anzahl. Sie müssen selbst kein Kunde sein. Keine Barauszahlung; Selbstempfehlungen sind ausgeschlossen. Der empfohlene Kunde zahlt den normalen Festpreis.</div>
+<a class="btn" id="empf-share" href="https://wa.me/?text=Kennst%20du%20schon%20Vermieterentlastung%3F%20Die%20erstellen%20die%20Nebenkostenabrechnung%20zum%20Festpreis%20%E2%80%93%20komplett%20digital%3A%20https%3A%2F%2Fvermieterentlastung.de" target="_blank" rel="noopener">Per WhatsApp weiterempfehlen</a>
+</div>
+</div>
+</section>
+
 <section id="fragen">
 <div class="wrap faq">
 <h2>Häufige Fragen</h2>
@@ -365,7 +379,7 @@ footer{background:var(--blue-dark)!important}
 <div>
 <h2>Kontakt</h2>
 <p class="lead">Schreiben Sie uns kurz, wie viele Wohnungen Sie vermieten und für welches Jahr Sie eine Abrechnung brauchen. Sie erhalten ein unverbindliches Angebot.</p>
-<form class="vf" id="vf-kontakt" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Bitte frei lassen"><div class="rng"><div class="top"><label for="vf-kontakt-we" style="font-size:14px;font-weight:600">Anzahl Wohneinheiten</label><span class="val"><span data-wev>3</span> WE</span></div><input id="vf-kontakt-we" name="we" type="range" min="1" max="100" step="1" value="3" aria-label="Anzahl Wohneinheiten"><div class="scale"><span>1</span><span>25</span><span>50</span><span>75</span><span>100+</span></div></div><div class="price-live"><span>Ihr Festpreis<small data-det>3 × 69 €</small></span><b data-sum>207 €</b></div><label>Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="mail" type="email" required autocomplete="email"></label><label class="full">Abrechnungsjahr<select name="jahr"><option>2025</option><option>2024</option><option>2026 (laufendes Jahr)</option><option>mehrere Jahre</option></select></label><label>Mieterwechsel im Jahr<input name="mw" type="number" min="0" max="50" value="0" inputmode="numeric"></label><label>Heizkosten über Messdienst?<select name="mess"><option>ja (z. B. ista, Techem)</option><option>nein – Heizkosten selbst verteilen</option><option>weiß nicht</option></select></label><label>Telefon (optional)<input name="tel" type="tel" autocomplete="tel"></label><label>Ort der Immobilie<input name="ort" autocomplete="address-level2" placeholder="z. B. Schmalkalden"></label><label class="full">Nachricht (optional)<textarea name="msg" rows="3" placeholder="Was sollen wir wissen?"></textarea></label><button class="btn" type="submit">Angebot jetzt anfordern</button><p class="hint">Kostenlos und unverbindlich. Ihre Angaben verwenden wir nur für Ihr Angebot – mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><p class="ok" role="status"></p></form>
+<form class="vf" id="vf-kontakt" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Bitte frei lassen"><div class="rng"><div class="top"><label for="vf-kontakt-we" style="font-size:14px;font-weight:600">Anzahl Wohneinheiten</label><span class="val"><span data-wev>3</span> WE</span></div><input id="vf-kontakt-we" name="we" type="range" min="1" max="100" step="1" value="3" aria-label="Anzahl Wohneinheiten"><div class="scale"><span>1</span><span>25</span><span>50</span><span>75</span><span>100+</span></div></div><div class="price-live"><span>Ihr Festpreis<small data-det>3 × 69 €</small></span><b data-sum>207 €</b></div><label>Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="mail" type="email" required autocomplete="email"></label><label class="full">Abrechnungsjahr<select name="jahr"><option>2025</option><option>2024</option><option>2026 (laufendes Jahr)</option><option>mehrere Jahre</option></select></label><label>Mieterwechsel im Jahr<input name="mw" type="number" min="0" max="50" value="0" inputmode="numeric"></label><label>Heizkosten über Messdienst?<select name="mess"><option>ja (z. B. ista, Techem)</option><option>nein – Heizkosten selbst verteilen</option><option>weiß nicht</option></select></label><label>Telefon (optional)<input name="tel" type="tel" autocomplete="tel"></label><label>Ort der Immobilie<input name="ort" autocomplete="address-level2" placeholder="z. B. Schmalkalden"></label><label class="full">Empfohlen von (optional)<input name="empf" autocomplete="off" placeholder="Name der Person, die uns empfohlen hat"></label><label class="full">Nachricht (optional)<textarea name="msg" rows="3" placeholder="Was sollen wir wissen?"></textarea></label><button class="btn" type="submit">Angebot jetzt anfordern</button><p class="hint">Kostenlos und unverbindlich. Ihre Angaben verwenden wir nur für Ihr Angebot – mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><p class="ok" role="status"></p></form>
 <p style="margin-top:16px">Oder direkt per E-Mail: <a href="mailto:info@vermieterentlastung.de">info@vermieterentlastung.de</a></p>
 <p style="margin-top:6px">Oder anrufen: <a href="tel:+4936836539243"><b>03683 6539243</b></a></p>
 </div>
@@ -399,6 +413,7 @@ document.querySelectorAll('input[name=we],#pc-we').forEach(function(r){r.addEven
 document.querySelectorAll('form.vf input,form.vf select').forEach(function(e){e.addEventListener('change',upd)});
 var go=document.getElementById('pc-go');if(go)go.addEventListener('click',function(){var m=document.querySelector('#vf-kontakt [name=mw]');if(m)m.value=document.getElementById('pc-mw').value});
 sync(4);
+try{var em=new URLSearchParams(location.search).get('empf');if(em){document.querySelectorAll('form.vf [name=empf]').forEach(function(ei){ei.value=em.slice(0,80)})}}catch(_){}
 document.querySelectorAll('form.vf').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
  var g=function(n){var el=f.elements[n];return el?String(el.value).trim():''},ok=f.querySelector('.ok'),b=f.querySelector('button');
  if(!g('name')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('mail'))){ok.className='ok err';ok.style.display='block';ok.textContent='Bitte Name und eine gültige E-Mail-Adresse angeben.';return}
@@ -407,6 +422,7 @@ document.querySelectorAll('form.vf').forEach(function(f){f.addEventListener('sub
  var data={access_key:'55834195-33ab-45ee-b3c2-9dd89fb589b5',subject:'Anfrage Nebenkostenabrechnung – '+(n>=100?'100+':n)+' WE, '+g('jahr')+' – '+eur(r.t),from_name:'vermieterentlastung.de',replyto:g('mail'),
   Name:g('name'),'E-Mail':g('mail'),Wohneinheiten:n>=100?'100 oder mehr':String(n),Abrechnungsjahr:g('jahr'),'Angezeigter Festpreis':eur(r.t)+' ('+r.d+')'};
  if(f.elements.mw){data.Mieterwechsel=String(w);data.Messdienst=g('mess');data.Telefon=g('tel');data['Ort der Immobilie']=g('ort');data.Nachricht=g('msg')}
+ if(g('empf'))data['Empfohlen von']=g('empf');
  data.Formular=f.id==='vf-hero'?'Startseite oben':'Kontaktbereich';
  b.disabled=true;b.textContent='Wird gesendet …';
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(x){return x.json()}).then(function(j){
