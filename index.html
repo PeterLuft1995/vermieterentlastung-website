@@ -57,6 +57,9 @@ footer a{color:#D7DED9}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 .head-btn{order:3}nav{order:2;margin-left:auto}.logo{order:1}
 @media (max-width:760px){.wrap{padding:0 16px}.hide-sm{display:none}.bar{gap:12px;padding-top:14px;padding-bottom:14px}.logo{font-size:17px}.logo svg{width:26px;height:26px;margin-right:8px}h1{font-size:30px;hyphens:manual}.head-btn{order:2;padding:10px 14px;font-size:15px}nav{order:3;width:100%;margin-left:0;justify-content:space-between;gap:8px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;font-size:15px;padding-top:10px;border-top:1px solid var(--line)}}
+@media (min-width:761px){nav{gap:15px;font-size:15px}.head-btn{padding:10px 15px;font-size:15px}.bar{gap:12px}}
+@media (min-width:761px) and (max-width:1060px){nav{gap:10px;font-size:13.5px}.logo{font-size:17px}.head-btn .hide-sm{display:none}.head-btn{padding:9px 12px}}
+@media (min-width:761px) and (max-width:880px){nav{gap:8px;font-size:12.5px}.logo{font-size:15px}.logo svg{width:24px;height:24px;margin-right:6px}.bar{gap:8px}.head-btn{padding:8px 10px;font-size:13.5px}}
 @media (max-width:600px){section{padding:56px 0}}
 @media (max-width:380px){nav{font-size:14px}.logo{font-size:15px}.head-btn{padding:9px 11px;font-size:14px}}
 
@@ -222,6 +225,39 @@ footer{background:var(--blue-dark)!important}
 <link rel="stylesheet" href="/frisch.css?v=2">
 <script src="/frisch.js" defer></script>
 <script src="/haus.js?v=2" defer></script>
+<style>
+/* Kopf-Animation: Belege -> Abrechnung (30.12.2026) */
+.ba{margin:6px 0 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 18px 12px;max-width:640px}
+.ba-stage{display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,1.15fr);gap:12px;align-items:center}
+.ba ul{list-style:none;margin:0;padding:0}
+.ba-h{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#FDBA74;font-weight:700}
+.ba-chip{display:flex;align-items:center;gap:8px;background:#fff;color:#0f2547;border-radius:10px;padding:7px 10px;margin-bottom:7px;font-size:13.5px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.ba-chip i,.ba-line i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.ba-chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ba-chip b{font-weight:700;white-space:nowrap}
+.ba-arrow{color:#FDBA74}
+.ba-doc{position:relative;background:#fff;color:#0f2547;border-radius:12px;padding:12px 13px 10px;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.ba-dh{margin:0 0 8px;line-height:1.25}.ba-dh b{display:block;font-size:13.5px;color:#0A4DB0}.ba-dh span{font-size:11.5px;color:#5b6b82}
+.ba-line{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:4px 0;border-bottom:1px dashed #dbe3ef;transition:opacity .45s,transform .45s}
+.ba-line span{flex:1;line-height:1.15}.ba-line small{display:block;font-size:10.5px;color:#7a889c}
+.ba-line b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ba-sum{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 0;font-size:13px;transition:opacity .4s}
+.ba-sum b{font-size:19px;color:#C2410C;font-variant-numeric:tabular-nums}
+.ba-stamp{position:absolute;right:-10px;top:-12px;display:flex;align-items:center;gap:4px;background:#16a34a;color:#fff;font-weight:700;font-size:12.5px;padding:5px 10px 5px 8px;border-radius:999px;box-shadow:0 6px 14px rgba(22,163,74,.35);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.ba-checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px!important}
+.ba-checks li{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#E3ECFA}.ba-checks svg{color:#FDBA74;flex:none}
+.ba-note{margin:8px 0 0;font-size:11px;color:rgba(227,236,250,.6)}
+/* Animationszustaende (nur mit JS) */
+.ba.go .ba-chip{opacity:0;transform:translateX(-14px)}
+.ba.go .ba-chip.on{opacity:1;transform:none}
+.ba.go .ba-chip.weg{opacity:.32;transform:translateX(8px) scale(.97)}
+.ba.go .ba-line{opacity:.0;transform:translateX(-8px)}
+.ba.go .ba-line.on{opacity:1;transform:none}
+.ba.go .ba-sum{opacity:0}.ba.go .ba-sum.on{opacity:1}
+.ba.go .ba-stamp{opacity:0;transform:scale(.4) rotate(-12deg)}
+.ba.go .ba-stamp.on{opacity:1;transform:scale(1) rotate(-6deg)}
+.ba.go .ba-arrow svg{transition:transform .4s}.ba.go.pulse .ba-arrow svg{transform:translateX(5px)}
+@media(max-width:520px){.ba{padding:14px 12px 10px}.ba-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:9px}.ba-arrow{display:none}.ba-chip{font-size:12px;padding:6px 8px;gap:6px}.ba-chip b{font-size:11.5px}.ba-line{font-size:11.5px}.ba-line small{display:none}.ba-dh b{font-size:12px;hyphens:auto;overflow-wrap:anywhere}.ba-dh span{font-size:10.5px}.ba-stamp{right:-6px;top:-14px;font-size:11.5px;padding:4px 9px 4px 7px}.ba-sum b{font-size:16px}.ba-checks li{font-size:12.5px}}
+</style>
 </head>
 <body>
 <div class="gn-socialbar"><div class="gn-wrap"><div class="gn-grp"><span class="gn-lbl"><span class="gn-t">Folge uns:</span><span class="gn-m">Folgen:</span></span><a class="ig" href="https://www.instagram.com/geldhirn.de/" target="_blank" rel="noopener" aria-label="Geldhirn auf Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="gn-t">Instagram</span></a><a class="fb" href="https://www.facebook.com/profile.php?id=61596468009833" target="_blank" rel="noopener" aria-label="Geldhirn auf Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg><span class="gn-t">Facebook</span></a></div><div class="gn-grp"><span class="gn-lbl"><span class="gn-t">Seite teilen:</span><span class="gn-m">Teilen:</span></span><a class="wa" data-gn-share="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Per WhatsApp teilen"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg><span class="gn-t">WhatsApp</span></a><a class="fb" data-gn-share="fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener" aria-label="Auf Facebook teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg><span class="gn-t">Facebook</span></a><a class="sh" data-gn-share="sh" href="#" aria-label="Teilen, z. B. in Instagram, oder Link kopieren"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="gn-t">Teilen</span></a></div></div></div><script>(function(){var u=location.href.split('#')[0],t=document.title;document.querySelectorAll('[data-gn-share]').forEach(function(a){var k=a.getAttribute('data-gn-share');if(k==='wa')a.href='https://wa.me/?text='+encodeURIComponent(t+' '+u);if(k==='fb')a.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);if(k==='sh')a.addEventListener('click',function(e){e.preventDefault();if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=a.querySelector('.gn-t');if(o){var x=o.textContent;o.textContent='Link kopiert ✓';setTimeout(function(){o.textContent=x},2000)}})}})});})();</script>
@@ -248,15 +284,23 @@ footer{background:var(--blue-dark)!important}
 <div>
 <p class="eyebrow">Für Vermieter mit 1 bis 100 Wohnungen · bundesweit · komplett digital</p>
 <h1>Ihre Neben&shy;kosten&shy;abrechnung – fertig, verständlich und pünktlich.</h1>
+<div class="ba" id="ba" aria-label="So entsteht Ihre Abrechnung: Belege rein, fertige Abrechnung je Mietpartei raus">
+<div class="ba-stage" aria-hidden="true">
+<div class="ba-in"><p class="ba-h">Ihre Belege</p><ul><li class="ba-chip" style="--c:#38bdf8"><i></i><span>Wasser</span><b>1.240 €</b></li><li class="ba-chip" style="--c:#4ade80"><i></i><span>Müll</span><b>620 €</b></li><li class="ba-chip" style="--c:#fbbf24"><i></i><span>Grundsteuer</span><b>980 €</b></li><li class="ba-chip" style="--c:#c4b5fd"><i></i><span>Versicherung</span><b>1.150 €</b></li></ul></div>
+<div class="ba-arrow"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32m-9-8 9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="ba-doc"><p class="ba-dh"><b>Betriebskosten&shy;abrechnung 2025</b><span>Wohnung 3 · 72,5 m² · 2 Personen</span></p><ul><li class="ba-line" style="--c:#38bdf8"><i></i><span>Wasser<small>nach Personen</small></span><b>275,56 €</b></li><li class="ba-line" style="--c:#4ade80"><i></i><span>Müll<small>nach Fläche</small></span><b>102,63 €</b></li><li class="ba-line" style="--c:#fbbf24"><i></i><span>Grundsteuer<small>nach Fläche</small></span><b>162,21 €</b></li><li class="ba-line" style="--c:#c4b5fd"><i></i><span>Versicherung<small>nach Fläche</small></span><b>190,35 €</b></li></ul><p class="ba-sum"><span>Ihr Anteil</span><b data-ba-sum>730,75 €</b></p><span class="ba-stamp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> fertig</span></div>
+</div>
+<ul class="ba-checks"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Abrechnung je Mietpartei nach Ihrem Mietvertrag</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Prüfung, welche Kosten umlagefähig sind</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Erinnerung an die 12-Monats-Frist</span></li></ul>
+<p class="ba-note">Beispiel mit erfundenen Zahlen</p>
+</div>
 <p class="lead">Sie schicken uns Ihre Belege, wir erstellen die Betriebskostenabrechnung für jede Mietpartei. Sie prüfen, unterschreiben und versenden – ohne Tabellen, ohne Rechnerei, ohne Fristdruck.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px">
 <a class="btn btn-ghost" href="#ablauf">So funktioniert es</a>
 <a class="btn btn-ghost" href="#preise">Preise ansehen</a>
 <a class="btn btn-ghost" href="musterabrechnung.pdf" target="_blank" rel="noopener">Musterabrechnung ansehen</a>
 </div>
-<div><div class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Abrechnung je Mietpartei nach Ihrem Mietvertrag</span></div>
-<div class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Prüfung, welche Kosten umlagefähig sind</span></div>
-<div class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Erinnerung an die 12-Monats-Frist</span></div></div>
+
+
 </div>
 <div class="fbox" id="anfrage"><h3>Kostenloses Angebot</h3><p class="sub">Schieberegler auf Ihre Wohnungszahl – Festpreis sofort sehen, Anfrage mit einem Klick.</p><form class="vf" id="vf-hero" novalidate><input type="hidden" name="empf"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Bitte frei lassen"><div class="rng"><div class="top"><label for="vf-hero-we" style="font-size:14px;font-weight:600">Anzahl Wohneinheiten</label><span class="val"><span data-wev>3</span> WE</span></div><input id="vf-hero-we" name="we" type="range" min="1" max="100" step="1" value="3" aria-label="Anzahl Wohneinheiten"><div class="scale"><span>1</span><span>25</span><span>50</span><span>75</span><span>100+</span></div></div><div class="price-live"><span>Ihr Festpreis<small data-det>3 × 49 €</small></span><b data-sum>147 €</b></div><label>Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="mail" type="email" required autocomplete="email"></label><label class="full">Abrechnungsjahr<select name="jahr"><option>2025</option><option>2024</option><option>2026 (laufendes Jahr)</option><option>mehrere Jahre</option></select></label><button class="btn" type="submit">Angebot jetzt anfordern</button><p class="hint">Kostenlos und unverbindlich. Ihre Angaben verwenden wir nur für Ihr Angebot – mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><p class="ok" role="status"></p></form></div>
 </div>
@@ -439,5 +483,23 @@ document.querySelectorAll('form.vf').forEach(function(f){f.addEventListener('sub
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://geldhirn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="https://spiele.geldhirn.de/assets/assistent.js" data-site="vermieterentlastung" defer></script>
+<script>
+(function(){var r=document.getElementById('ba');if(!r||!('IntersectionObserver'in window))return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var C=[].slice.call(r.querySelectorAll('.ba-chip')),L=[].slice.call(r.querySelectorAll('.ba-line')),S=r.querySelector('.ba-sum'),Z=r.querySelector('[data-ba-sum]'),T=r.querySelector('.ba-stamp'),ziel=730.75,timer=[],sicht=false,laeuft=false;
+function at(ms,f){timer.push(setTimeout(f,ms))}
+function fmt(v){return v.toFixed(2).replace('.',',')+' €'}
+function reset(){C.concat(L).forEach(function(e){e.classList.remove('on','weg')});S.classList.remove('on');T.classList.remove('on');Z.textContent=fmt(0)}
+function runde(){laeuft=true;reset();
+ C.forEach(function(c,i){at(250+i*260,function(){c.classList.add('on')})});
+ C.forEach(function(c,i){at(1900+i*420,function(){c.classList.add('weg');L[i].classList.add('on');r.classList.add('pulse');setTimeout(function(){r.classList.remove('pulse')},200)})});
+ at(3700,function(){S.classList.add('on');var t0=performance.now();(function z(t){var p=Math.min(1,(t-t0)/900);Z.textContent=fmt(ziel*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(z)})(t0)});
+ at(4800,function(){T.classList.add('on')});
+ at(9300,function(){laeuft=false;if(sicht&&!document.hidden)runde()});}
+r.classList.add('go');reset();
+new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&!laeuft)runde()},{threshold:.35}).observe(r);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&sicht&&!laeuft)runde()});
+})();
+</script>
 </body>
 </html>
