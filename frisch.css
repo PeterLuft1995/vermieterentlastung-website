@@ -33,7 +33,7 @@ html,body{overflow-x:clip}h1{overflow-wrap:break-word}.fr-w{max-width:100%}@medi
 
 :root{--soft:#fff1e0}
 body{background:#fdf6ee}main section:not(.white):not(:first-child){background:#fff1e2}main>section:first-child{overflow:hidden;padding-bottom:0!important}
-main>section:first-child .hero{padding-bottom:26px}.trust{background:var(--fr-tief)!important;border:0}.trust span{color:#fff}.trust svg{stroke:var(--fr-hell)}
+main>section:first-child .hero{padding-bottom:26px}.trust{background:var(--fr-tief)!important;border:0}.trust span{color:#fff}.trust svg{stroke:var(--fr-hell)}@media(max-width:640px){.trust{flex-direction:column;align-items:flex-start;padding:18px 22px!important;gap:10px}}
 .card,.price,.extras,.calc{border-color:#ecdfd0}.num{width:58px;height:58px;border-radius:50%;font-size:24px}
 @media(min-width:900px){main>section:first-child h1{font-size:54px}}
 
